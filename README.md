@@ -5,7 +5,7 @@ Standalone `vendor/nothing/camera` repository for **Nothing Phone (1) (`Spacewar
 > Because the patched `NTCamera.apk` (`16.5.01.66.00`, latest: `v31`) is **161.35 MiB** (over GitHub's 100 MiB git file limit), the APK is attached under **[Releases](https://github.com/jatt345/vendor_nothing_camera-Spacewar/releases/latest)** instead of committed to git history.
 
 ## Credits
-- Massive thanks to **MySelly (`@myselly`)**, **crDroid Android** (`crdroidandroid/vendor_nothing_camera-Spacewar`), and **The LineageOS Project** for the original `vendor_nothing_camera` layout and Spacewar bringup.
+- Massive thanks to **MySelly (`@myselly`)**, **crDroid Android** (`crdroidandroid/vendor_nothing_camera-Spacewar`), **The LineageOS Project**, and **Lunaris-AOSP** for the original `vendor_nothing_camera` layout, platform integration, and Spacewar bringup.
 - Nothing Camera belongs to **Nothing Technology Limited**.
 
 ## Setup (1 command)
@@ -16,11 +16,11 @@ bash vendor/nothing/camera/fetch_apk.sh
 That automatically pulls `NTCamera.apk` from `releases/latest` into `proprietary/system/priv-app/NTCamera/NTCamera.apk` and verifies its SHA-256 against `NTCamera.apk.sha256`. (Pass a specific tag like `bash vendor/nothing/camera/fetch_apk.sh v27` to pin an older release.)
 
 ## Included Pre-Configured Files
-- `Android.bp` — `presigned: true`, `privileged: true`, `overrides: ["Aperture", "Camera2", "Snap"]`, `dex_preopt: { enabled: false }`, `optional_uses_libs: ["libcdsprpc.so", "libOpenCL.so"]`.
-- `proprietary/system/etc/permissions/privapp-permissions-NTCamera.xml` — includes `<hidden-api-whitelisted-app package="com.nothing.camera" />`.
-- `proprietary/system/etc/permissions/NTCamera-google-permissions.xml` — kept intact.
-- `proprietary/system/etc/sysconfig/nothing-hiddenapi-package-allowlist.xml` — kept intact.
-- `camera-vendor.mk`, `nothing-camera.mk`, `Android.mk`, `BoardConfigVendor.mk`, `proprietary-files.txt`.
+- `Android.bp` — `soong_namespace {}`, `presigned: true`, `preprocessed: true`, `privileged: true`, `overrides: ["Aperture", "Camera", "Camera2", "GoogleCameraGo", "Snap"]`, `enforce_uses_libs: false`, `dex_preopt: { enabled: false }`.
+- `proprietary/system/etc/permissions/privapp-permissions-NTCamera.xml` — grants the required `signature|privileged` permissions (`CONTROL_DEVICE_LIGHTS`, `STATUS_BAR`, `SYSTEM_CAMERA`, `WRITE_SECURE_SETTINGS`) under `ro.control_privapp_permissions=enforce`.
+- `proprietary/system/etc/permissions/NTCamera-google-permissions.xml` — Google Lens camera integration feature flag (`com.google.lens.feature.CAMERA_INTEGRATION`).
+- `proprietary/system/etc/sysconfig/nothing-hiddenapi-package-allowlist.xml` — canonical `<hidden-api-whitelisted-app package="com.nothing.camera" />` allowlist.
+- `camera-vendor.mk`, `nothing-camera.mk`, `BoardConfigVendor.mk`, `proprietary-files.txt`.
 
 ## `NTCamera.apk` (`v31`) Changes
 - Smooth iPhone-style zoom animation (`480 ms` rear / `400 ms` front, `PathInterpolator(0.22, 1.0, 0.36, 1.0)`), removed 10% start jump in `CameraBottomFunctionUINode.startZoomAnimator`

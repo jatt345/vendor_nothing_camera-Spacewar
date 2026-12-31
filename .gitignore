@@ -1,3 +1,5 @@
 # NTCamera.apk (161 MiB) exceeds GitHub's 100 MiB per-file git limit.
 # Download it from this repo's Releases tab (or run ./fetch_apk.sh).
 proprietary/system/priv-app/NTCamera/NTCamera.apk
+*.apk
+*.zip

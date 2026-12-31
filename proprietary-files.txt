@@ -2,4 +2,4 @@
 system/etc/permissions/google-lens-permissions.xml:system/etc/permissions/NTCamera-google-permissions.xml
 system/etc/permissions/privapp-permissions-NTCamera.xml
 system/etc/sysconfig/nothing-hiddenapi-package-allowlist.xml
-vendor/system/priv-app/NTCamera/NTCamera.apk:system/priv-app/NTCamera/NTCamera.apk;OVERRIDES=Camera2,GoogleCameraGo
+vendor/system/priv-app/NTCamera/NTCamera.apk:system/priv-app/NTCamera/NTCamera.apk;OVERRIDES=Aperture,Camera,Camera2,GoogleCameraGo,Snap;PRESIGNED

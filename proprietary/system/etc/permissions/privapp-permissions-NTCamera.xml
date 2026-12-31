@@ -2,22 +2,10 @@
 <permissions>
 
     <privapp-permissions package="com.nothing.camera">
-        <permission name="android.permission.READ_EXTERNAL_STORAGE"/>
-        <permission name="android.permission.CAMERA"/>
-        <permission name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-        <permission name="android.permission.RECORD_AUDIO"/>
-        <permission name="android.permission.CONTROL_DISPLAY_BRIGHTNESS"/>
-        <permission name="android.permission.READ_PHONE_STATE" />
         <permission name="android.permission.CONTROL_DEVICE_LIGHTS" />
-        <permission name="android.permission.DEVICE_POWER"/>
-        <permission name="android.permission.SYSTEM_CAMERA"/>
-        <permission name="mediatek.permission.ACCESS_APU_SYS"/>
         <permission name="android.permission.STATUS_BAR" />
+        <permission name="android.permission.SYSTEM_CAMERA" />
         <permission name="android.permission.WRITE_SECURE_SETTINGS" />
     </privapp-permissions>
-
-    <!-- NTCam's night / super-resolution path reflects into hidden CameraMetadataNative methods (set, getMetadataPtr).
-         On Nothing OS it is platform-signed; re-signed builds need the per-package allowlist on Spacewar. -->
-    <hidden-api-whitelisted-app package="com.nothing.camera" />
 
 </permissions>

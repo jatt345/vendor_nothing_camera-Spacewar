@@ -1,19 +1,21 @@
+soong_namespace {}
+
 android_app_import {
     name: "NTCamera",
     owner: "nothing",
     apk: "proprietary/system/priv-app/NTCamera/NTCamera.apk",
     presigned: true,
+    preprocessed: true,
     privileged: true,
     overrides: [
         "Aperture",
+        "Camera",
         "Camera2",
+        "GoogleCameraGo",
         "Snap",
     ],
+    enforce_uses_libs: false,
     dex_preopt: {
         enabled: false,
     },
-    optional_uses_libs: [
-        "libcdsprpc.so",
-        "libOpenCL.so",
-    ],
 }

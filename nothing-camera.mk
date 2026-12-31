@@ -13,8 +13,10 @@
 # limitations under the License.
 
 # Properties
-# Note: vendor.camera.aux.packagelist and persist.vendor.camera.privapp.list
-# are defined in device/nothing/Spacewar/properties/system.prop so the full
+# Note: vendor.camera.aux.packagelist is defined in
+# device/nothing/Spacewar/properties/system.prop and
+# persist.vendor.camera.privapp.list in
+# device/nothing/Spacewar/properties/vendor.prop so the full
 # stock + Snapchat (com.snapchat.android) + OIS/CIT list is preserved.
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.com.google.lens.oem_camera_package=com.nothing.camera
