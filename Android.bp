@@ -1,0 +1,19 @@
+android_app_import {
+    name: "NTCamera",
+    owner: "nothing",
+    apk: "proprietary/system/priv-app/NTCamera/NTCamera.apk",
+    presigned: true,
+    privileged: true,
+    overrides: [
+        "Aperture",
+        "Camera2",
+        "Snap",
+    ],
+    dex_preopt: {
+        enabled: false,
+    },
+    optional_uses_libs: [
+        "libcdsprpc.so",
+        "libOpenCL.so",
+    ],
+}
