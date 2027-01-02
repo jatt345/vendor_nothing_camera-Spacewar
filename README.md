@@ -8,8 +8,8 @@ Standalone `vendor/nothing/camera` repository for **Nothing Phone (1) (`Spacewar
 - Massive thanks to **MySelly (`@myselly`)**, **crDroid Android** (`crdroidandroid/vendor_nothing_camera-Spacewar`), **The LineageOS Project**, and **Lunaris-AOSP** for the original `vendor_nothing_camera` layout, platform integration, and Spacewar bringup.
 - Nothing Camera belongs to **Nothing Technology Limited**.
 
-## Setup (1 command)
-After cloning this repo into `vendor/nothing/camera`, fetch the latest `NTCamera.apk` release (currently `v46`):
+## Setup (Automatic on `envsetup.sh`)
+After syncing this repo into `vendor/nothing/camera`, running `. build/envsetup.sh` automatically triggers `vendorsetup.sh` to fetch and SHA-256 verify the latest `NTCamera.apk` release (currently `v46`) if missing. To update an older cached APK or re-verify manually, run:
 ```bash
 bash vendor/nothing/camera/fetch_apk.sh
 ```
